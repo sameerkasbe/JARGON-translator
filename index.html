@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Jargon Translator</title>
+</head>
+<body>
+
+<h2>Jargon Translator</h2>
+
+<input id="input" placeholder="Enter text">
+<button id="btn">Translate</button>
+
+<p id="output"></p>
+
+<script>
+document.getElementById("btn").addEventListener("click", async function () {
+  const text = document.getElementById("input").value;
+
+  const res = await fetch("http://127.0.0.1:8000/translate", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify({ text: text })
+  });
+
+  const data = await res.json();
+  document.getElementById("output").innerText = data.result;
+});
+</script>
+
+</body>
+</html>
